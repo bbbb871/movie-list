@@ -50,6 +50,7 @@
       border-radius: 20px;
       padding: 8px 20px;
       margin: 0 4px;
+      cursor: pointer;
     }
     .nav-pills .nav-link.active {
       background-color: #1f2128;
@@ -64,7 +65,7 @@
       background-color: #363945;
       color: #ffffff;
     }
-    .table-box, .form-box {
+    .table-box, .form-box, .top10-mini-box {
       background-color: #ffffff;
       border: 1px solid #e6e4dd;
       border-radius: 14px;
@@ -147,34 +148,34 @@
     </button>
   </div>
 
-  <!-- 3. 標籤列 (Nav Tabs) + 卡片 (Card) + 縮圖元件 (Thumbnail) + 按鈕 (Button) -->
+  <!-- 3. 標籤列 (Nav Tabs) + 卡片 (Card) + 縮圖元件 (Thumbnail) + 分類 Top 10 -->
   <section id="movies" class="section-padding">
     <div class="container">
       <div class="text-center mb-4">
         <h3 class="fw-bold">精選片單分類</h3>
-        <p class="text-muted">點擊上方分類標籤切換不同類型的好評推薦作品</p>
+        <p class="text-muted">點擊上方分類標籤切換不同類型的推薦作品與 Top 10 排行榜</p>
       </div>
 
       <!-- 標籤列 -->
       <ul class="nav nav-pills justify-content-center mb-5" id="movieTabs" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-all" type="button">全部推薦</button>
+          <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#tab-all" type="button" role="tab">全部推薦</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-action" type="button">動作爽片</button>
+          <button class="nav-link" id="action-tab" data-bs-toggle="pill" data-bs-target="#tab-action" type="button" role="tab">動作爽片</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-mystery" type="button">懸疑燒腦</button>
+          <button class="nav-link" id="mystery-tab" data-bs-toggle="pill" data-bs-target="#tab-mystery" type="button" role="tab">懸疑燒腦</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-drama" type="button">溫馨劇情</button>
+          <button class="nav-link" id="drama-tab" data-bs-toggle="pill" data-bs-target="#tab-drama" type="button" role="tab">溫馨劇情</button>
         </li>
       </ul>
 
       <!-- 標籤對應內容 -->
-      <div class="tab-content">
-        <!-- 全部推薦 (6部) -->
-        <div class="tab-pane fade show active" id="tab-all">
+      <div class="tab-content" id="movieTabsContent">
+        <!-- 全部推薦 -->
+        <div class="tab-pane fade show active" id="tab-all" role="tabpanel">
           <div class="row g-4">
             <div class="col-md-4">
               <div class="card h-100 p-3">
@@ -245,14 +246,14 @@
           </div>
         </div>
 
-        <!-- 動作爽片分頁 (3部) -->
-        <div class="tab-pane fade" id="tab-action">
-          <div class="row g-4">
+        <!-- 動作爽片分頁 (3張主卡 + Top 10 清單) -->
+        <div class="tab-pane fade" id="tab-action" role="tabpanel">
+          <div class="row g-4 mb-4">
             <div class="col-md-4">
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="黑暗騎士">
                 <h5 class="fw-bold">黑暗騎士</h5>
-                <p class="text-muted small">IMDb 9.0 分｜片長 152 分鐘。諾蘭執導的經典超級英雄動作大片。</p>
+                <p class="text-muted small">IMDb 9.0 分｜諾蘭執導的經典超級英雄動作大片。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie1">查看短評與資訊</button>
               </div>
             </div>
@@ -260,7 +261,7 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="瘋狂麥斯">
                 <h5 class="fw-bold">瘋狂麥斯：憤怒道</h5>
-                <p class="text-muted small">IMDb 8.1 分｜片長 120 分鐘。實景特技極致展現，腎上腺素飆升。</p>
+                <p class="text-muted small">IMDb 8.1 分｜實景特技極致展現，腎上腺素飆升。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie4">查看短評與資訊</button>
               </div>
             </div>
@@ -268,21 +269,36 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="捍衛戰士">
                 <h5 class="fw-bold">捍衛戰士：獨行俠</h5>
-                <p class="text-muted small">IMDb 8.2 分｜片長 130 分鐘。真實戰機空拍畫面，在大銀幕看超震撼。</p>
+                <p class="text-muted small">IMDb 8.2 分｜真實戰機空拍畫面，在大銀幕看超震撼。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie7">查看短評與資訊</button>
               </div>
             </div>
           </div>
+          <div class="top10-mini-box">
+            <h5 class="fw-bold mb-3">動作爽片類別 Top 10 推薦清單</h5>
+            <ol class="mb-0 row row-cols-1 row-cols-md-2 g-2 ps-3">
+              <li class="col">黑暗騎士 (The Dark Knight)</li>
+              <li class="col">瘋狂麥斯：憤怒道 (Mad Max: Fury Road)</li>
+              <li class="col">捍衛戰士：獨行俠 (Top Gun: Maverick)</li>
+              <li class="col">捍衛任務：全面開戰 (John Wick: Chapter 3)</li>
+              <li class="col">不可能的任務：全面瓦解 (Fallout)</li>
+              <li class="col">駭客任務 (The Matrix)</li>
+              <li class="col">神鬼戰士 (Gladiator)</li>
+              <li class="col">沙丘：第二部 (Dune: Part Two)</li>
+              <li class="col">哥吉拉 -0 (Godzilla Minus Zero)</li>
+              <li class="col">子彈列車 (Bullet Train)</li>
+            </ol>
+          </div>
         </div>
 
-        <!-- 懸疑燒腦分頁 (3部) -->
-        <div class="tab-pane fade" id="tab-mystery">
-          <div class="row g-4">
+        <!-- 懸疑燒腦分頁 (3張主卡 + Top 10 清單) -->
+        <div class="tab-pane fade" id="tab-mystery" role="tabpanel">
+          <div class="row g-4 mb-4">
             <div class="col-md-4">
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="佈局">
                 <h5 class="fw-bold">佈局 Contratiempo</h5>
-                <p class="text-muted small">IMDb 8.0 分｜片長 106 分鐘。西班牙懸疑神作，結局超震撼。</p>
+                <p class="text-muted small">IMDb 8.0 分｜西班牙懸疑神作，結局超震撼。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie2">查看短評與資訊</button>
               </div>
             </div>
@@ -290,7 +306,7 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="全面啟動">
                 <h5 class="fw-bold">全面啟動 Inception</h5>
-                <p class="text-muted small">IMDb 8.8 分｜片長 148 分鐘。層層嵌套的盜夢計畫，節奏極佳。</p>
+                <p class="text-muted small">IMDb 8.8 分｜層層嵌套的盜夢計畫，節奏極佳。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie5">查看短評與資訊</button>
               </div>
             </div>
@@ -298,16 +314,31 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="隔離島">
                 <h5 class="fw-bold">隔離島 Shutter Island</h5>
-                <p class="text-muted small">IMDb 8.2 分｜片長 138 分鐘。氣氛壓迫感十足，真相令人心碎。</p>
+                <p class="text-muted small">IMDb 8.2 分｜氣氛壓迫感十足，真相令人心碎。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie8">查看短評與資訊</button>
               </div>
             </div>
           </div>
+          <div class="top10-mini-box">
+            <h5 class="fw-bold mb-3">懸疑燒腦類別 Top 10 推薦清單</h5>
+            <ol class="mb-0 row row-cols-1 row-cols-md-2 g-2 ps-3">
+              <li class="col">佈局 (Contratiempo)</li>
+              <li class="col">全面啟動 (Inception)</li>
+              <li class="col">隔離島 (Shutter Island)</li>
+              <li class="col">控制 (Gone Girl)</li>
+              <li class="col">火線追緝令 (Se7en)</li>
+              <li class="col">記憶拼圖 (Memento)</li>
+              <li class="col">鋒迴路轉 (Knives Out)</li>
+              <li class="col">頂尖對決 (The Prestige)</li>
+              <li class="col">人肉搜索 (Searching)</li>
+              <li class="col">你可以看見一切 (You Can See Everything)</li>
+            </ol>
+          </div>
         </div>
 
-        <!-- 溫馨劇情分頁 (3部) -->
-        <div class="tab-pane fade" id="tab-drama">
-          <div class="row g-4">
+        <!-- 溫馨劇情分頁 (3張主卡 + Top 10 清單) -->
+        <div class="tab-pane fade" id="tab-drama" role="tabpanel">
+          <div class="row g-4 mb-4">
             <div class="col-md-4">
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="玩具總動員 5">
@@ -320,7 +351,7 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="白日夢冒險王">
                 <h5 class="fw-bold">白日夢冒險王</h5>
-                <p class="text-muted small">IMDb 7.3 分｜片長 114 分鐘。週末放鬆必看，看完充滿正能量。</p>
+                <p class="text-muted small">IMDb 7.3 分｜週末放鬆必看，看完充滿正能量。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie3">查看短評與資訊</button>
               </div>
             </div>
@@ -328,10 +359,25 @@
               <div class="card h-100 p-3">
                 <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="幸福綠皮書">
                 <h5 class="fw-bold">幸福綠皮書</h5>
-                <p class="text-muted small">IMDb 8.2 分｜片長 130 分鐘。真實事件改編，幽默又溫暖的友情。</p>
+                <p class="text-muted small">IMDb 8.2 分｜真實事件改編，幽默又溫暖的友情。</p>
                 <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie6">查看短評與資訊</button>
               </div>
             </div>
+          </div>
+          <div class="top10-mini-box">
+            <h5 class="fw-bold mb-3">溫馨劇情類別 Top 10 推薦清單</h5>
+            <ol class="mb-0 row row-cols-1 row-cols-md-2 g-2 ps-3">
+              <li class="col">玩具總動員 5 (Toy Story 5)</li>
+              <li class="col">刺激1995 (The Shawshank Redemption)</li>
+              <li class="col">白日夢冒險王 (The Secret Life of Walter Mitty)</li>
+              <li class="col">幸福綠皮書 (Green Book)</li>
+              <li class="col">阿甘正傳 (Forrest Gump)</li>
+              <li class="col">逆轉人生 (The Intouchables)</li>
+              <li class="col">當幸福來敲門 (The Pursuit of Happyness)</li>
+              <li class="col">心靈捕手 (Good Will Hunting)</li>
+              <li class="col">靈魂急轉彎 (Soul)</li>
+              <li class="col">可可夜總會 (Coco)</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -623,4 +669,117 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title fw-bold">瘋狂麥斯：憤怒道 (Mad Max: Fury Road)</h5>
-          <button type="button
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2015 年</p>
+          <p><strong>片長：</strong>120 分鐘</p>
+          <p><strong>個人無雷短評：</strong>整部電影幾乎沒有多餘的廢話，全靠畫面、配樂與實景特技把觀眾釘在座位上，是最純粹的動作爽片傑作。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalMovie5" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">全面啟動 (Inception)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2010 年</p>
+          <p><strong>片長：</strong>148 分鐘</p>
+          <p><strong>個人無雷短評：</strong>把「夢中夢」的設定拍得既壯觀又邏輯嚴密，漢斯季默的配樂更是點睛之筆，重看幾次都不會膩。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalMovie6" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">幸福綠皮書 (Green Book)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2018 年</p>
+          <p><strong>片長：</strong>130 分鐘</p>
+          <p><strong>個人無雷短評：</strong>兩位主角個性截然不同，從一路鬥嘴到彼此理解的過程非常自然動人，看完心裡會暖暖的。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalMovie7" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">捍衛戰士：獨行俠 (Top Gun: Maverick)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2022 年</p>
+          <p><strong>片長：</strong>130 分鐘</p>
+          <p><strong>個人無雷短評：</strong>演員真的坐進戰機裡實拍，空戰戲的臨場感強到不行，是近年最完美的商業續集電影。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalMovie8" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">隔離島 (Shutter Island)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2010 年</p>
+          <p><strong>片長：</strong>138 分鐘</p>
+          <p><strong>個人無雷短評：</strong>馬丁史柯西斯搭配李奧納多，懸疑氛圍營造得非常到位，最後一句台詞讓人回味很久。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入 Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 表單送出提示
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formSuccessMsg').classList.remove('d-none');
+      e.target.reset();
+    }
+
+    // 保險初始化所有分類標籤（確保 100% 可點擊切換）
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabButtons = document.querySelectorAll('#movieTabs button[data-bs-toggle="pill"]');
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const tabTrigger = bootstrap.Tab.getOrCreateInstance(btn);
+          tabTrigger.show();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
