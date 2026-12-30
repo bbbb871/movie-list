@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CINE LOG｜個人電影與影集片單推薦</title>
+  <!-- 引入 Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* 暖色燕麥奶白極簡風格 */
+    body {
+      background-color: #f4f3f0;
+      color: #1f2128;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      scroll-behavior: smooth;
+    }
+    .navbar {
+      background-color: rgba(244, 243, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e0d8;
+    }
+    .carousel-item img {
+      height: 440px;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+    .section-padding {
+      padding: 64px 0;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e6e4dd;
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(31, 33, 40, 0.06);
+    }
+    .img-thumbnail {
+      background-color: #f4f3f0;
+      border: 1px solid #e2e0d8;
+      border-radius: 10px;
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .nav-pills .nav-link {
+      color: #555863;
+      border-radius: 20px;
+      padding: 8px 20px;
+      margin: 0 4px;
+    }
+    .nav-pills .nav-link.active {
+      background-color: #1f2128;
+      color: #ffffff;
+    }
+    .btn-dark-custom {
+      background-color: #1f2128;
+      color: #ffffff;
+      border-radius: 8px;
+    }
+    .btn-dark-custom:hover {
+      background-color: #363945;
+      color: #ffffff;
+    }
+    .table-box, .form-box {
+      background-color: #ffffff;
+      border: 1px solid #e6e4dd;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .accordion-item {
+      background-color: #ffffff;
+      border: 1px solid #e6e4dd;
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: #eceae4;
+      color: #1f2128;
+      box-shadow: none;
+    }
+    footer {
+      border-top: 1px solid #e2e0d8;
+      color: #6c707d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 導覽列 (Navbar - 必須要有) -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">CINE LOG</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#heroCarousel">首頁精選</a></li>
+          <li class="nav-item"><a class="nav-link" href="#movies">片單分類</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ranking">年度排行</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">觀影問答</a></li>
+          <li class="nav-item"><a class="nav-link" href="#recommend">推坑給我</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. 輪播 (Carousel - 必須要有) -->
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="電影院大銀幕">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">週末不踩雷｜個人私藏電影與影集清單</h2>
+          <p>精選高分動作、燒腦懸疑與治癒系作品，幫你省去挑片時間。</p>
+          <a href="#movies" class="btn btn-light btn-sm px-4 py-2 fw-semibold">瀏覽完整片單</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="懸疑電影氛圍">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">反轉再反轉｜燒腦懸疑神作特輯</h2>
+          <p>不到最後一分鐘絕對猜不到結局的經典推理片單。</p>
+          <a href="#ranking" class="btn btn-light btn-sm px-4 py-2 fw-semibold">查看年度 Top 5</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="復古膠捲放映">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">有好看的片？歡迎留言推坑</h2>
+          <p>一起交流你心中的滿分神片與冷門寶藏影集。</p>
+          <a href="#recommend" class="btn btn-light btn-sm px-4 py-2 fw-semibold">前往推薦表單</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- 3. 標籤列 (Nav Tabs) + 卡片 (Card) + 縮圖元件 (Thumbnail) + 按鈕 (Button) -->
+  <section id="movies" class="section-padding">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold">精選片單分類</h3>
+        <p class="text-muted">點擊上方分類標籤切換不同類型的推薦作品</p>
+      </div>
+
+      <!-- 標籤列 -->
+      <ul class="nav nav-pills justify-content-center mb-5" id="movieTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-all" type="button">全部推薦</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-action" type="button">動作爽片</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-mystery" type="button">懸疑燒腦</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-drama" type="button">溫馨劇情</button>
+        </li>
+      </ul>
+
+      <!-- 標籤對應內容 -->
+      <div class="tab-content">
+        <!-- 全部推薦 -->
+        <div class="tab-pane fade show active" id="tab-all">
+          <div class="row g-4">
+            <!-- 卡片 1 -->
+            <div class="col-md-4">
+              <div class="card h-100 p-3">
+                <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="捍衛任務">
+                <div class="card-body p-1 d-flex flex-column">
+                  <span class="badge bg-secondary w-25 mb-2">動作爽片</span>
+                  <h5 class="card-title fw-bold">捍衛任務：全面開戰</h5>
+                  <p class="card-text text-muted small">節奏緊湊零冷場，槍戰與近身格鬥動作設計極具美感。</p>
+                  <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie1">查看短評與資訊</button>
+                </div>
+              </div>
+            </div>
+            <!-- 卡片 2 -->
+            <div class="col-md-4">
+              <div class="card h-100 p-3">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="佈局">
+                <div class="card-body p-1 d-flex flex-column">
+                  <span class="badge bg-dark w-25 mb-2">懸疑燒腦</span>
+                  <h5 class="card-title fw-bold">佈局 Contratiempo</h5>
+                  <p class="card-text text-muted small">密室殺人案層層反轉，每個細節都藏著意想不到的伏筆。</p>
+                  <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie2">查看短評與資訊</button>
+                </div>
+              </div>
+            </div>
+            <!-- 卡片 3 -->
+            <div class="col-md-4">
+              <div class="card h-100 p-3">
+                <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="白日夢冒險王">
+                <div class="card-body p-1 d-flex flex-column">
+                  <span class="badge bg-success w-25 mb-2">溫馨劇情</span>
+                  <h5 class="card-title fw-bold">白日夢冒險王</h5>
+                  <p class="card-text text-muted small">配樂與冰島實景美到窒息，獻給每個對生活感到迷惘的人。</p>
+                  <button class="btn btn-dark-custom btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#modalMovie3">查看短評與資訊</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 動作爽片分頁 -->
+        <div class="tab-pane fade" id="tab-action">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+              <div class="card p-3">
+                <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="捍衛任務">
+                <h5 class="fw-bold">捍衛任務：全面開戰</h5>
+                <p class="text-muted small">IMDb 7.4 分｜片長 131 分鐘。推薦給喜歡硬派動作片的觀眾。</p>
+                <button class="btn btn-dark-custom btn-sm" data-bs-toggle="modal" data-bs-target="#modalMovie1">查看短評與資訊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 懸疑燒腦分頁 -->
+        <div class="tab-pane fade" id="tab-mystery">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+              <div class="card p-3">
+                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="佈局">
+                <h5 class="fw-bold">佈局 Contratiempo</h5>
+                <p class="text-muted small">IMDb 8.0 分｜片長 106 分鐘。西班牙懸疑神作，結局超震撼。</p>
+                <button class="btn btn-dark-custom btn-sm" data-bs-toggle="modal" data-bs-target="#modalMovie2">查看短評與資訊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 溫馨劇情分頁 -->
+        <div class="tab-pane fade" id="tab-drama">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+              <div class="card p-3">
+                <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" class="img-thumbnail mb-3" alt="白日夢冒險王">
+                <h5 class="fw-bold">白日夢冒險王</h5>
+                <p class="text-muted small">IMDb 7.3 分｜片長 114 分鐘。週末放鬆必看，看完充滿正能量。</p>
+                <button class="btn btn-dark-custom btn-sm" data-bs-toggle="modal" data-bs-target="#modalMovie3">查看短評與資訊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 表格 (Table) -->
+  <section id="ranking" class="section-padding pt-0">
+    <div class="container">
+      <div class="table-box">
+        <h4 class="fw-bold mb-3">個人年度必看 Top 5 排行榜</h4>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>排名</th>
+                <th>片名</th>
+                <th>類型</th>
+                <th>片長 / 集數</th>
+                <th>推薦指數</th>
+                <th>相關連結</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">#1</td>
+                <td>絕命毒師 Breaking Bad</td>
+                <td>犯罪 / 劇情影集</td>
+                <td>全 5 季</td>
+                <td>★★★★★ (9.5)</td>
+                <td><a href="https://www.imdb.com/" target="_blank" class="btn btn-outline-dark btn-sm">IMDb 頁面</a></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">#2</td>
+                <td>星際效應 Interstellar</td>
+                <td>科幻 / 冒險電影</td>
+                <td>169 分鐘</td>
+                <td>★★★★★ (9.3)</td>
+                <td><a href="https://www.imdb.com/" target="_blank" class="btn btn-outline-dark btn-sm">IMDb 頁面</a></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">#3</td>
+                <td>佈局 Contratiempo</td>
+                <td>懸疑 / 推理電影</td>
+                <td>106 分鐘</td>
+                <td>★★★★☆ (9.0)</td>
+                <td><a href="https://www.imdb.com/" target="_blank" class="btn btn-outline-dark btn-sm">IMDb 頁面</a></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">#4</td>
+                <td>白日夢冒險王</td>
+                <td>劇情 / 冒險電影</td>
+                <td>114 分鐘</td>
+                <td>★★★★☆ (8.8)</td>
+                <td><a href="https://www.imdb.com/" target="_blank" class="btn btn-outline-dark btn-sm">IMDb 頁面</a></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">#5</td>
+                <td>怪奇物語 Stranger Things</td>
+                <td>科幻 / 驚悚影集</td>
+                <td>全 4 季</td>
+                <td>★★★★☆ (8.7)</td>
+                <td><a href="https://www.imdb.com/" target="_blank" class="btn btn-outline-dark btn-sm">IMDb 頁面</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 手風琴組件 (Accordion) -->
+  <section id="faq" class="section-padding pt-0">
+    <div class="container">
+      <h4 class="fw-bold mb-3">觀影小知識與常見問題 (FAQ)</h4>
+      <div class="accordion" id="movieFaqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+              Q1：這些推薦片單都是無雷介紹嗎？
+            </button>
+          </h2>
+          <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#movieFaqAccordion">
+            <div class="accordion-body text-muted">
+              是的！本網站所有短評與介紹都嚴格避開關鍵劇情與結局爆雷，大家可以安心閱讀後再去觀看正片。
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+              Q2：平常都在哪裡找高評分電影或看影評？
+            </button>
+          </h2>
+          <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#movieFaqAccordion">
+            <div class="accordion-body text-muted">
+              通常會先參考 IMDb（滿分 10 分，7.5 分以上通常品質很穩）以及爛番茄（Rotten Tomatoes）的觀眾爆米花指數來避雷。
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+              Q3：片單多久會更新一次？
+            </button>
+          </h2>
+          <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#movieFaqAccordion">
+            <div class="accordion-body text-muted">
+              每個月底會整理當月看過最印象深刻的 2 到 3 部作品放上來，也歡迎透過下方表單推薦好片給我！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 表單 (Form) -->
+  <section id="recommend" class="section-padding pt-0">
+    <div class="container">
+      <div class="form-box">
+        <h4 class="fw-bold mb-2">推坑我好看的電影 / 影集</h4>
+        <p class="text-muted small mb-4">如果你有私藏的口袋名單，歡迎填寫表單分享給我！</p>
+        <form id="recommendForm" onsubmit="handleFormSubmit(event)">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">你的暱稱</label>
+              <input type="text" class="form-control" placeholder="例如：小高" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">推薦片名</label>
+              <input type="text" class="form-control" placeholder="例如：全面啟動 Inception" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">作品類型</label>
+              <select class="form-select">
+                <option value="動作爽片">動作爽片</option>
+                <option value="懸疑燒腦">懸疑燒腦</option>
+                <option value="溫馨劇情">溫馨劇情</option>
+                <option value="科幻冒險">科幻冒險</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">推薦程度</label>
+              <select class="form-select">
+                <option value="5">★★★★★ 一生必看</option>
+                <option value="4">★★★★☆ 非常推薦</option>
+                <option value="3">★★★☆☆ 週末打發時間不錯</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">無雷推薦原因</label>
+              <textarea class="form-control" rows="3" placeholder="簡單寫一句為什麼推薦這部作品..." required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-dark-custom px-4">送出推薦</button>
+              <span id="formSuccessMsg" class="text-success ms-3 fw-semibold d-none">已收到你的推薦片單，感謝分享！</span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="py-4 text-center small">
+    <div class="container">
+      <p class="mb-0">© 2026 CINE LOG 個人電影與影集片單推薦站｜網頁設計期末作品</p>
+    </div>
+  </footer>
+
+  <!-- 7. 互動視窗 (Modal x 3) -->
+  <!-- Modal 1 -->
+  <div class="modal fade" id="modalMovie1" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">捍衛任務：全面開戰 (John Wick: Chapter 3)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2019 年</p>
+          <p><strong>片長：</strong>131 分鐘</p>
+          <p><strong>個人無雷短評：</strong>基努李維把動作片的打鬥流暢度拉到全新高度，從頭打到尾幾乎沒有冷場，音效與運鏡非常有質感，壓力大的時候看超級紓壓。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="modal fade" id="modalMovie2" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">佈局 (Contratiempo)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2016 年（西班牙）</p>
+          <p><strong>片長：</strong>106 分鐘</p>
+          <p><strong>個人無雷短評：</strong>整部片幾乎靠兩個人在房間裡的對話推進，但每次推翻假設都讓人起雞皮疙瘩，是近年看過劇本結構最嚴謹的推理片。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div class="modal fade" id="modalMovie3" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">白日夢冒險王 (The Secret Life of Walter Mitty)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>上映年份：</strong>2013 年</p>
+          <p><strong>片長：</strong>114 分鐘</p>
+          <p><strong>個人無雷短評：</strong>主角為了尋找底片踏上旅程，沿途的冰島公路與配樂讓人印象深刻。看完會讓人很想出門旅行，是一部後勁很溫暖的作品。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入 Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formSuccessMsg').classList.remove('d-none');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
