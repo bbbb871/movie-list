@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CINE LOG｜個人電影與影集片單推薦</title>
-  <!-- 引入 Bootstrap 5 CSS -->
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    /* 暖色燕麥奶白極簡風格 */
+    
     body {
       background-color: #f4f3f0;
       color: #1f2128;
@@ -107,7 +107,7 @@
     </div>
   </nav>
 
-  <!-- 2. 輪播 (Carousel) -->
+  
   <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
@@ -148,7 +148,7 @@
     </button>
   </div>
 
-  <!-- 3. 標籤列 (Nav Tabs) + 卡片 (Card) + 縮圖元件 (Thumbnail) + 分類 Top 10 -->
+  
   <section id="movies" class="section-padding">
     <div class="container">
       <div class="text-center mb-4">
@@ -156,7 +156,7 @@
         <p class="text-muted">點擊上方分類標籤切換不同類型的推薦作品與 Top 10 排行榜</p>
       </div>
 
-      <!-- 標籤列 -->
+      
       <ul class="nav nav-pills justify-content-center mb-5" id="movieTabs" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#tab-all" type="button" role="tab">全部推薦</button>
@@ -172,9 +172,9 @@
         </li>
       </ul>
 
-      <!-- 標籤對應內容 -->
+    
       <div class="tab-content" id="movieTabsContent">
-        <!-- 全部推薦 -->
+       
         <div class="tab-pane fade show active" id="tab-all" role="tabpanel">
           <div class="row g-4">
             <div class="col-md-4">
@@ -246,7 +246,7 @@
           </div>
         </div>
 
-        <!-- 動作爽片分頁 (3張主卡 + Top 10 清單) -->
+        
         <div class="tab-pane fade" id="tab-action" role="tabpanel">
           <div class="row g-4 mb-4">
             <div class="col-md-4">
@@ -291,7 +291,7 @@
           </div>
         </div>
 
-        <!-- 懸疑燒腦分頁 (3張主卡 + Top 10 清單) -->
+        
         <div class="tab-pane fade" id="tab-mystery" role="tabpanel">
           <div class="row g-4 mb-4">
             <div class="col-md-4">
@@ -336,7 +336,7 @@
           </div>
         </div>
 
-        <!-- 溫馨劇情分頁 (3張主卡 + Top 10 清單) -->
+       
         <div class="tab-pane fade" id="tab-drama" role="tabpanel">
           <div class="row g-4 mb-4">
             <div class="col-md-4">
@@ -384,7 +384,7 @@
     </div>
   </section>
 
-  <!-- 4. 表格 (Table - 年度 Top 10) -->
+ 
   <section id="ranking" class="section-padding pt-0">
     <div class="container">
       <div class="table-box">
@@ -489,7 +489,7 @@
     </div>
   </section>
 
-  <!-- 5. 手風琴組件 (Accordion) -->
+  
   <section id="faq" class="section-padding pt-0">
     <div class="container">
       <h4 class="fw-bold mb-3">觀影小知識與常見問題 (FAQ)</h4>
@@ -534,7 +534,7 @@
     </div>
   </section>
 
-  <!-- 6. 表單 (Form) -->
+  
   <section id="recommend" class="section-padding pt-0">
     <div class="container">
       <div class="form-box">
@@ -581,14 +581,14 @@
     </div>
   </section>
 
-  <!-- 頁尾 -->
+  
   <footer class="py-4 text-center small">
     <div class="container">
       <p class="mb-0">© 2026 CINE LOG 個人電影與影集片單推薦站｜網頁設計期末作品</p>
     </div>
   </footer>
 
-  <!-- 7. 互動視窗 (Modal) -->
+  
   <div class="modal fade" id="modalMovie10" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
