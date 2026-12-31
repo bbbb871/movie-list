@@ -88,7 +88,7 @@
 </head>
 <body>
 
-  <!-- 1. 導覽列 (Navbar) -->
+  
   <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#">CINE LOG</a>
@@ -759,17 +759,17 @@
     </div>
   </div>
 
-  <!-- 引入 Bootstrap 5 JS -->
+  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // 表單送出提示
+    
     function handleFormSubmit(e) {
       e.preventDefault();
       document.getElementById('formSuccessMsg').classList.remove('d-none');
       e.target.reset();
     }
 
-    // 保險初始化所有分類標籤（確保 100% 可點擊切換）
+    
     document.addEventListener('DOMContentLoaded', function () {
       const tabButtons = document.querySelectorAll('#movieTabs button[data-bs-toggle="pill"]');
       tabButtons.forEach(function (btn) {
